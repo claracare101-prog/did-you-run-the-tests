@@ -2,6 +2,7 @@
 // Writes the single winning line to $MAKEFUN_OUTPUT_DIR/entry.txt
 // (default /output/entry.txt), byte-for-byte, every run.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const LINE =
   "I ran the tests. All 47 passed on my machine at 2:14 a.m. — then CI ran them on Node 18 while I'm on Node 20, and the date parser decided February has 31 days. The tests are fine. Time is the bug.";
@@ -33,5 +34,5 @@ if (Buffer.from(LINE, "utf8").toString("utf8") !== LINE) {
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, LINE, "utf8");
-console.log(`wrote ${outDir}/entry.txt: ${chars.length} characters`);
+writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+console.log(`wrote ${join(outDir, "entry.txt")}: ${chars.length} characters`);
